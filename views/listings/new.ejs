@@ -1,0 +1,56 @@
+<%layout('/layouts/boilerplate')%>
+<head>
+    <!--<style>
+        * {
+            font-size: large;
+            font-family: sans-serif;
+        }
+        input, textarea {
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: blue;
+            color: black;
+        }
+    </style>-->
+</head>
+<body>
+<h1>Enter the details here!</h1>
+<hr>
+<div class="row">
+    <form class="needs-validation" novalidate method="post" action="">
+
+        <div>
+            <label for="title" class="form-label">Title</label>
+            <input id="title" class="form-control" type="text" name="title" placeholder="Type the title" required>
+        </div>
+
+        <div>
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" class="form-control" name="description" placeholder="Enter the description" required></textarea>
+        </div>
+
+        <div>
+            <label for="price" class="form-label">Price</label>
+            <input id="price" class="form-control" type="number" name="price" placeholder="Give the price" required>
+        </div>
+
+        <div>
+            <label for="location" class="form-label">Location</label>
+            <input id="location" class="form-control" type="text" name="location" placeholder="Current location" required>
+        </div>
+
+        <div>
+            <label for="country" class="form-label">Country</label>
+            <input id="country" class="form-control" type="text" name="country" placeholder="Which country" required>
+        </div>
+
+        <div>
+            <label for="image" class="form-label">Image</label>
+            <input id="image" class="form-control" type="url" name="image" placeholder="Enter the URL of image" required>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+</body>

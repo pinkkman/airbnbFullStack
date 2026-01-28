@@ -1,0 +1,39 @@
+<%layout('/layouts/boilerplate')%>
+<head>
+    
+    <title>Edit</title>
+    <style>
+        .a{
+            width: 500px;
+        }
+    *{
+        font-size: large;
+        font-family: sans-serif;
+    }
+    input,textarea{
+        margin-bottom: 20px;
+    }
+    button{
+        background-color: blue;
+        color: black;
+    }
+</style>
+</head>
+<body>
+    <h1>Edit The details here</h1>
+<form method="post" action="/listings/<%=data._id%>?_method=PUT">
+    <input type="text" name="data[title]" value="<%=data.title%>" >
+<br>
+<textarea type="text" name="description" ><%=data.description%></textarea>
+<br>
+<input type="number" name="price" value="<%=data.price%>" >
+<br>
+<input type="text" name="location" value="<%=data.location%>" >
+<br>
+<input type="text" name="country" value="<%=data.country%>"  >
+<br>
+<input class="a" type="url" name="image" value="<%=data.image.url%>">
+<br>
+<button>Submit</button>
+</form>
+</body>

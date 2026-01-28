@@ -1,0 +1,87 @@
+
+<%layout('/layouts/boilerplate')%>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Show</title>
+<!--    <style>-->
+<!--        -->
+<!--    img{-->
+<!--        margin-left: 300px;-->
+<!--height: 350px;-->
+<!--width:550px;-->
+<!--background-repeat: no-repeat;-->
+<!--background-size: contain;-->
+<!--    }-->
+<!--    *{-->
+<!--     -->
+<!--        font-size: large;-->
+<!--        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;-->
+<!--    }-->
+<!--</style>-->
+</head>
+<body>
+<h2>Title: <%=hotel.title%></h2>
+<hr>
+<h3>Description: <%=hotel.description%></h3>
+
+<h3>Price: <%=hotel.price%></h3>
+
+<h3>location: <%=hotel.location%></h3>
+
+<h3>Country: <%=hotel.country%></h3>
+
+<h3>Image:</h3>
+<img src="<%=hotel.image.url%>" alt="<%=hotel.title%>">
+<br>
+<a href="<%=hotel._id%>/edit"><button>Edit</button></a>
+<form
+        class="needs-validation"
+        method="post"
+        action="/listings/<%=hotel._id%>?_method=DELETE"><button>Delete</button></form>
+
+<div class="col-15 offset-3">
+    <h4>Leave a review</h4>
+    <form action="/listings/<%=hotel._id%>/reviews"
+          method="post"
+          class="needs-validation"
+          >
+        <label>
+            Rating
+        </label>
+        <fieldset class="starability-slot">
+            <legend>First rating:</legend>
+            <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0" checked aria-label="No rating." />
+            <input type="radio" id="first-rate1" name="rating" value="1" />
+            <label for="first-rate1" title="Terrible">1 star</label>
+            <input type="radio" id="first-rate2" name="rating" value="2" />
+            <label for="first-rate2" title="Not good">2 stars</label>
+            <input type="radio" id="first-rate3" name="rating" value="3" />
+            <label for="first-rate3" title="Average">3 stars</label>
+            <input type="radio" id="first-rate4" name="rating" value="4" />
+            <label for="first-rate4" title="Very good">4 stars</label>
+            <input type="radio" id="first-rate5" name="rating" value="5" />
+            <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+        <textarea
+                required
+                name="review[comment]"
+        class="form-control"></textarea>
+
+
+        <button >Submit </button>
+    </form>
+</div>
+    <hr>
+
+<!--listing = hotel-->
+
+<!--<h2>Reviews:</h2>-->
+<!--<ul>-->
+<!--    <% hotel.reviews.forEach(review => { %>-->
+<!--    <li>Rating: <%= review.rating %> - Comment: <%= review.comment %></li>-->
+<!--    <% }); %>-->
+<!--</ul>-->
+<pre><%= JSON.stringify(hotel.reviews, null, 2) %></pre>
+
+
+</body>
